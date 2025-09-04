@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land.io - Multiplayer Territory Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menuScreen" class="screen">
+        <div class="menu-container">
+            <h1>Land.io</h1>
+            <p>Capture territory by closing boxes while avoiding other players' trails!</p>
+            
+            <div class="menu-buttons">
+                <button id="createGameBtn" class="btn btn-primary">Create Game</button>
+                <button id="joinGameBtn" class="btn btn-secondary">Join Game</button>
+            </div>
+
+            <div id="nameInput" class="input-group" style="display: none;">
+                <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+                <button id="confirmNameBtn" class="btn btn-primary">Confirm</button>
+            </div>
+
+            <div id="joinInput" class="input-group" style="display: none;">
+                <input type="text" id="gameCode" placeholder="Enter game code" maxlength="6">
+                <button id="confirmJoinBtn" class="btn btn-primary">Join</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lobbyScreen" class="screen" style="display: none;">
+        <div class="lobby-container">
+            <h2>Game Lobby</h2>
+            <div class="game-info">
+                <p>Game Code: <span id="lobbyGameCode" class="game-code"></span></p>
+                <p>Players: <span id="playerCount">1</span>/8</p>
+            </div>
+            
+            <div id="playersList" class="players-list">
+                <h3>Players:</h3>
+                <div id="playersListContent"></div>
+            </div>
+
+            <div class="lobby-buttons">
+                <button id="startGameBtn" class="btn btn-primary">Start Game</button>
+                <button id="leaveGameBtn" class="btn btn-secondary">Leave Game</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen" style="display: none;">
+        <div class="game-container">
+            <div class="game-header">
+                <div class="score-info">
+                    <span>Score: <span id="playerScore">0</span></span>
+                </div>
+                <div class="game-status">
+                    <span id="gameStatus">Playing...</span>
+                </div>
+            </div>
+            
+            <canvas id="gameCanvas" width="500" height="500"></canvas>
+            
+            <div class="game-controls">
+                <p>Use WASD or Arrow Keys to move</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameOverScreen" class="screen" style="display: none;">
+        <div class="game-over-container">
+            <h2>Game Over!</h2>
+            <div id="gameResult"></div>
+            <div class="final-scores">
+                <h3>Final Scores:</h3>
+                <div id="finalScoresList"></div>
+            </div>
+            <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
