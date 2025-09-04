@@ -30,3 +30,73 @@ model Post {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model Game {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  maxPlayers  Int      @default(8)
+  isStarted   Boolean  @default(false)
+  isFinished  Boolean  @default(false)
+  gridSize    Int      @default(20)
+  canvasWidth Int      @default(800)
+  canvasHeight Int     @default(600)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  players     Player[]
+  gameStates  GameState[]
+  trails      Trail[]
+  territories Territory[]
+}
+
+model Player {
+  id         String   @id @default(cuid())
+  name       String
+  color      String
+  x          Int      @default(0)
+  y          Int      @default(0)
+  direction  String   @default("right")
+  isDrawing  Boolean  @default(false)
+  isAlive    Boolean  @default(true)
+  score      Int      @default(0)
+  gameId     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  trails     Trail[]
+  territories Territory[]
+}
+
+model Trail {
+  id        String   @id @default(cuid())
+  x         Int
+  y         Int
+  playerId  String
+  gameId    String
+  timestamp DateTime @default(now())
+  
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+}
+
+model Territory {
+  id        String   @id @default(cuid())
+  x         Int
+  y         Int
+  playerId  String
+  gameId    String
+  timestamp DateTime @default(now())
+  
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+}
+
+model GameState {
+  id        String   @id @default(cuid())
+  gameId    String
+  data      String   // JSON string of game state
+  timestamp DateTime @default(now())
+  
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+}
